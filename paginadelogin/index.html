@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login & Cadastro — Portfólio</title>
+<style>
+  :root {
+    --primary: #5f8d23;
+    --secondary: #CCE89C;
+    --background: #f6fbea;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: var(--background);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    width: 340px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  h1 {
+    color: var(--primary);
+    margin-bottom: 1.2rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 2px solid var(--secondary);
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+  }
+
+  input:focus {
+    border-color: var(--primary);
+  }
+
+  button {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #4a6e1c;
+  }
+
+  p {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  a {
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .info-container {
+    display: none;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="container" id="loginBox">
+    <h1>Login</h1>
+    <input type="text" id="loginUser" placeholder="Usuário">
+    <input type="password" id="loginPass" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <p>Não tem conta? <a onclick="showRegister()">Cadastre-se</a></p>
+  </div>
+
+  <!-- CADASTRO -->
+  <div class="container hidden" id="registerBox">
+    <h1>Cadastro</h1>
+    <input type="text" id="newUser" placeholder="Novo usuário">
+    <input type="password" id="newPass" placeholder="Nova senha">
+    <button onclick="register()">Cadastrar</button>
+    <p>Já tem conta? <a onclick="showLogin()">Entrar</a></p>
+  </div>
+
+  <!-- INFORMAÇÕES -->
+  <div class="container info-container" id="infoBox">
+    <h1>👋 Bem-vindo, <span id="userName"></span></h1>
+    <p><strong>Profissão:</strong> Desenvolvedor Full Stack</p>
+    <p><strong>Habilidades:</strong> HTML, CSS, JavaScript, C#, Node.js</p>
+    <p><strong>Projeto atual:</strong> FlowUp | Reset Alimentar</p>
+    <button onclick="logout()">Sair</button>
+  </div>
+
+<script>
+  // salvar usuários no localStorage
+  function register() {
+    const user = document.getElementById("newUser").value.trim();
+    const pass = document.getElementById("newPass").value.trim();
+
+    if (!user || !pass) return alert("Preencha todos os campos!");
+
+    localStorage.setItem("user_" + user, pass);
+    alert("Cadastro realizado com sucesso!");
+    showLogin();
+  }
+
+  function login() {
+    const user = document.getElementById("loginUser").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+    const storedPass = localStorage.getItem("user_" + user);
+
+    if (storedPass === pass && user !== "") {
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("infoBox").style.display = "block";
+      document.getElementById("userName").textContent = user;
+    } else {
+      alert("Usuário ou senha incorretos!");
+    }
+  }
+
+  function logout() {
+    document.getElementById("infoBox").style.display = "none";
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("loginUser").value = "";
+    document.getElementById("loginPass").value = "";
+  }
+
+  function showRegister() {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+  }
+
+  function showLogin() {
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
